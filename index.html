@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fiber Arte | Gravação a laser em metal</title>
+  <meta name="description" content="Gravação a laser fiber em metal: peças personalizadas, lembranças, brindes para eventos, corporativo, pets e itens de luxo sob consulta. Solicite seu orçamento.">
+  <meta name="theme-color" content="#0a0a0c">
+  <meta property="og:title" content="Fiber Arte | Gravação a laser em metal">
+  <meta property="og:description" content="Peças personalizadas, brindes e itens de luxo gravados a laser. Solicite seu orçamento.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===== MENU ===== -->
+  <header class="nav" id="topo">
+    <div class="nav__inner">
+      <a href="#topo" class="nav__brand" aria-label="Início">
+        <img src="assets/img/logo.svg" alt="" width="28" height="28">
+        <span data-config="marca.nome">Fiber Arte</span>
+      </a>
+      <button class="nav__toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+      <nav id="menu" class="nav__menu" aria-label="Principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#nichos">Produtos</a>
+        <a href="#luxo">Luxo</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#contato">Contato</a>
+        <a href="#contato" class="btn btn--small btn--laser js-whatsapp">Orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ===== HERO: máquina com feixe de laser ===== -->
+    <section class="hero" aria-labelledby="hero-titulo">
+      <div class="hero__watermark" aria-hidden="true" data-config="marca.sigla">FIBER</div>
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <div class="hero__text reveal">
+          <p class="eyebrow">Laser Fiber 30W</p>
+          <h1 id="hero-titulo"><span class="nowrap">Precisão que fica</span><br><span class="glow-text">gravada para sempre.</span></h1>
+          <p class="hero__lead">Gravação a laser em aço inox, alumínio, latão e metais pintados. Do brinde personalizado à peça de luxo, com acabamento permanente e detalhes nítidos.</p>
+          <div class="hero__cta">
+            <a href="#contato" class="btn btn--laser js-whatsapp">Solicitar orçamento</a>
+            <a href="#nichos" class="btn btn--ghost">Ver produtos</a>
+          </div>
+        </div>
+
+        <div class="hero__machine reveal" aria-hidden="true">
+          <svg viewBox="0 0 600 560" class="machine" id="machine">
+            <defs>
+              <linearGradient id="m-body" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#1a1b1f"/><stop offset=".5" stop-color="#2e3036"/><stop offset="1" stop-color="#141518"/>
+              </linearGradient>
+              <linearGradient id="m-metal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#e9ecef"/><stop offset=".5" stop-color="#a8adb5"/><stop offset="1" stop-color="#d6d9dd"/>
+              </linearGradient>
+              <linearGradient id="m-plate" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#cfd3d8"/><stop offset=".5" stop-color="#8f959d"/><stop offset="1" stop-color="#b9bdc3"/>
+              </linearGradient>
+              <linearGradient id="m-beam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ff3b30" stop-opacity=".2"/>
+                <stop offset=".7" stop-color="#ff5a3c"/>
+                <stop offset="1" stop-color="#fff2c4"/>
+              </linearGradient>
+              <radialGradient id="m-spark">
+                <stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#ffd27a"/>
+                <stop offset=".6" stop-color="#ff5a3c" stop-opacity=".6"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="m-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+              <clipPath id="m-engrave-clip"><rect id="m-clip-rect" x="200" y="410" width="0" height="80"/></clipPath>
+            </defs>
+
+            <!-- sombra -->
+            <ellipse cx="300" cy="530" rx="250" ry="18" fill="#000" opacity=".5"/>
+
+            <!-- base -->
+            <rect x="60" y="440" width="480" height="80" rx="10" fill="url(#m-body)"/>
+            <rect x="60" y="440" width="480" height="6" rx="3" fill="#3c3f46"/>
+            <circle cx="100" cy="485" r="9" fill="#ff3b30" class="led"/>
+            <rect x="420" y="476" width="90" height="18" rx="4" fill="#0b0c0e"/>
+            <text x="465" y="489" text-anchor="middle" font-size="10" fill="#ff6a50" font-family="monospace" class="lcd">30W FIBER</text>
+
+            <!-- mesa e chapa -->
+            <path d="M120 440 l40 -40 h280 l40 40z" fill="#1d1f23"/>
+            <path d="M175 432 l22 -24 h206 l22 24z" fill="url(#m-plate)"/>
+            <!-- gravação revelada aos poucos -->
+            <g clip-path="url(#m-engrave-clip)">
+              <text x="300" y="428" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="26"
+                fill="#2a2c31" letter-spacing="4" data-config="marca.sigla" id="m-engrave-text">FIBER</text>
+            </g>
+
+            <!-- coluna -->
+            <rect x="80" y="80" width="56" height="362" rx="6" fill="url(#m-body)"/>
+            <rect x="104" y="96" width="8" height="330" rx="4" fill="#0c0d0f"/>
+            <!-- braço -->
+            <rect x="96" y="150" width="270" height="58" rx="8" fill="url(#m-body)"/>
+            <rect x="96" y="150" width="270" height="4" fill="#40434a"/>
+            <!-- cabeçote galvo -->
+            <rect x="230" y="200" width="140" height="92" rx="8" fill="url(#m-metal)"/>
+            <rect x="244" y="214" width="112" height="10" rx="5" fill="#00000022"/>
+            <text x="300" y="260" text-anchor="middle" font-size="12" font-weight="700" fill="#33363c" font-family="Helvetica, Arial, sans-serif" letter-spacing="3">GALVO</text>
+            <!-- lente -->
+            <rect x="268" y="292" width="64" height="28" rx="4" fill="#1a1b1f"/>
+            <rect x="276" y="320" width="48" height="10" rx="3" fill="#0d0e10"/>
+            <ellipse cx="300" cy="330" rx="18" ry="4" fill="#ff5a3c" opacity=".7" class="lens-glow"/>
+
+            <!-- feixe -->
+            <g id="m-beam-group">
+              <line id="m-beam-glow" x1="300" y1="330" x2="300" y2="420" stroke="#ff3b30" stroke-width="14" stroke-linecap="round" filter="url(#m-blur)" opacity=".7"/>
+              <line id="m-beam" x1="300" y1="330" x2="300" y2="420" stroke="url(#m-beam)" stroke-width="3" stroke-linecap="round"/>
+              <circle id="m-spark-glow" cx="300" cy="420" r="26" fill="url(#m-spark)"/>
+              <circle id="m-spark" cx="300" cy="420" r="4" fill="#fff"/>
+            </g>
+            <g id="m-particles"></g>
+          </svg>
+        </div>
+      </div>
+
+      <a href="#sobre" class="hero__scroll" aria-label="Rolar para baixo"><span></span></a>
+    </section>
+
+    <!-- ===== SOBRE / MATERIAIS ===== -->
+    <section class="section section--light" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="container">
+        <p class="eyebrow eyebrow--dark reveal">Sobre nós</p>
+        <h2 id="sobre-titulo" class="section__title reveal">Tecnologia fiber.<br>Acabamento de joalheria.</h2>
+        <p class="section__lead reveal">Trabalhamos com uma máquina de gravação a laser fiber de 30W, a mesma tecnologia usada pela indústria para marcar metais. O resultado é uma gravação nítida, resistente a lavagens e ao tempo, sem tinta e sem adesivo.</p>
+
+        <div class="features">
+          <article class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><path d="M24 4 l6 14 h14 l-11 9 4 15 -13 -9 -13 9 4 -15 -11 -9 h14z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>Gravação permanente</h3>
+            <p>A marca é feita no próprio material. Não descasca, não desbota e não sai com o uso.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 2v8M24 38v8M2 24h8M38 24h8" stroke="currentColor" stroke-width="2.5"/></svg>
+            </div>
+            <h3>Precisão milimétrica</h3>
+            <p>Textos pequenos, logos detalhados, QR codes e fotos em alta definição.</p>
+          </article>
+          <article class="feature reveal">
+            <div class="feature__icon" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M6 18h36M14 26h12M14 31h8" stroke="currentColor" stroke-width="2.5"/></svg>
+            </div>
+            <h3>Unidade ou lote</h3>
+            <p>De uma peça especial a centenas de brindes para o seu evento ou empresa.</p>
+          </article>
+        </div>
+
+        <div class="materials reveal" aria-label="Materiais que gravamos">
+          <span>Aço inox</span><span>Alumínio anodizado</span><span>Latão</span><span>Cobre</span>
+          <span>Titânio</span><span>Metais pintados</span><span>Garrafas térmicas</span><span>Alguns plásticos</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== NICHOS: carrossel estilo Apple ===== -->
+    <section class="section section--white" id="nichos" aria-labelledby="nichos-titulo">
+      <div class="container">
+        <p class="eyebrow eyebrow--dark reveal">Produtos</p>
+        <h2 id="nichos-titulo" class="section__title reveal">Encontre a gravação ideal<br>para cada ocasião.</h2>
+
+        <div class="tabs reveal" role="tablist" aria-label="Nichos de produtos" id="nichos-tabs"></div>
+        <p class="tabs__desc" id="nichos-desc" aria-live="polite"></p>
+      </div>
+
+      <div class="carousel" id="carousel-nichos" data-carousel>
+        <div class="carousel__track" tabindex="0" aria-label="Produtos do nicho selecionado"></div>
+        <div class="container carousel__controls">
+          <div class="carousel__dots" aria-hidden="true"></div>
+          <div class="carousel__arrows">
+            <button class="carousel__btn" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="carousel__btn" data-dir="1" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== LUXO ===== -->
+    <section class="section section--lux" id="luxo" aria-labelledby="luxo-titulo">
+      <div class="lux__watermark" aria-hidden="true">LUXO</div>
+      <div class="container">
+        <p class="eyebrow eyebrow--gold reveal">Linha exclusiva</p>
+        <h2 id="luxo-titulo" class="section__title reveal">Itens de luxo.<br><span class="gold-text">Feitos sob medida.</span></h2>
+        <p class="section__lead reveal">Canetas finas, garrafas tipo Stanley, isqueiros, relógios e outras peças nobres recebem uma gravação discreta e elegante, com todo o cuidado que elas merecem.</p>
+        <div class="lux__notice reveal" role="note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg>
+          <p><strong>Somente sob consulta.</strong> <span data-config="luxo.aviso">Serviços de luxo realizados somente mediante consulta prévia, de acordo com a disponibilidade de agenda e os prazos combinados.</span></p>
+        </div>
+      </div>
+
+      <div class="carousel carousel--lux" id="carousel-luxo" data-carousel>
+        <div class="carousel__track" tabindex="0" aria-label="Itens de luxo"></div>
+        <div class="container carousel__controls">
+          <div class="carousel__dots" aria-hidden="true"></div>
+          <div class="carousel__arrows">
+            <button class="carousel__btn" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="carousel__btn" data-dir="1" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="lux__cta reveal">
+          <a href="#contato" class="btn btn--gold js-whatsapp" data-msg="Olá! Gostaria de consultar disponibilidade e prazos para gravação em um item de luxo.">Consultar disponibilidade</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== COMO FUNCIONA ===== -->
+    <section class="section section--light" id="como-funciona" aria-labelledby="como-titulo">
+      <div class="container">
+        <p class="eyebrow eyebrow--dark reveal">Como funciona</p>
+        <h2 id="como-titulo" class="section__title reveal">Do pedido à peça pronta<br>em três passos.</h2>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step__num">01</span>
+            <h3>Conte sua ideia</h3>
+            <p>Fale com a gente pelo WhatsApp ou e-mail. Envie o texto, logo ou desenho e a quantidade desejada.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">02</span>
+            <h3>Aprove a prévia</h3>
+            <p>Você recebe uma simulação da gravação com orçamento e prazo antes de produzirmos.</p>
+          </li>
+          <li class="step reveal">
+            <span class="step__num">03</span>
+            <h3>Receba sua peça</h3>
+            <p>Gravamos com precisão e entregamos ou enviamos para você. Simples assim.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== FAIXA CTA ===== -->
+    <section class="cta-band" aria-labelledby="cta-titulo">
+      <div class="cta-band__beam" aria-hidden="true"></div>
+      <div class="container">
+        <h2 id="cta-titulo" class="reveal">Tem uma ideia? A gente grava.</h2>
+        <p class="reveal">Orçamento rápido e sem compromisso.</p>
+        <a href="#contato" class="btn btn--laser btn--large js-whatsapp reveal">Falar no WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- ===== CONTATO ===== -->
+    <section class="section section--white" id="contato" aria-labelledby="contato-titulo">
+      <div class="container">
+        <p class="eyebrow eyebrow--dark reveal">Contato</p>
+        <h2 id="contato-titulo" class="section__title reveal">Vamos criar algo juntos.</h2>
+        <p class="section__lead reveal">Escolha o canal que preferir. Respondemos o mais rápido possível.</p>
+
+        <div class="contact-grid">
+          <a class="contact-card contact-card--whatsapp reveal js-whatsapp" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+            <span class="contact-card__label">WhatsApp</span>
+            <span class="contact-card__value" data-config="contato.telefoneExibicao">(00) 00000-0000</span>
+          </a>
+          <a class="contact-card reveal" id="link-email" href="mailto:contato@suaempresa.com.br">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.3L4 7.2V17h16V7.2zM5.4 7l6.6 4.2L18.6 7z"/></svg>
+            <span class="contact-card__label">E-mail</span>
+            <span class="contact-card__value" data-config="contato.email">contato@suaempresa.com.br</span>
+          </a>
+          <a class="contact-card reveal" id="link-instagram" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 2c-2.7 0-3 0-4.1.1a7.3 7.3 0 0 0-2.4.5 5 5 0 0 0-2.9 2.9 7.3 7.3 0 0 0-.5 2.4C2 9 2 9.3 2 12s0 3 .1 4.1a7.3 7.3 0 0 0 .5 2.4 5 5 0 0 0 2.9 2.9 7.3 7.3 0 0 0 2.4.5c1.1.1 1.4.1 4.1.1s3 0 4.1-.1a7.3 7.3 0 0 0 2.4-.5 5 5 0 0 0 2.9-2.9 7.3 7.3 0 0 0 .5-2.4c.1-1.1.1-1.4.1-4.1s0-3-.1-4.1a7.3 7.3 0 0 0-.5-2.4 5 5 0 0 0-2.9-2.9 7.3 7.3 0 0 0-2.4-.5C15 2 14.7 2 12 2zm0 1.8c2.7 0 3 0 4 .1a5.5 5.5 0 0 1 1.9.3 3.2 3.2 0 0 1 1.9 1.9 5.5 5.5 0 0 1 .3 1.9c.1 1 .1 1.3.1 4s0 3-.1 4a5.5 5.5 0 0 1-.3 1.9 3.2 3.2 0 0 1-1.9 1.9 5.5 5.5 0 0 1-1.9.3c-1 .1-1.3.1-4 .1s-3 0-4-.1a5.5 5.5 0 0 1-1.9-.3 3.2 3.2 0 0 1-1.9-1.9 5.5 5.5 0 0 1-.3-1.9c-.1-1-.1-1.3-.1-4s0-3 .1-4a5.5 5.5 0 0 1 .3-1.9 3.2 3.2 0 0 1 1.9-1.9 5.5 5.5 0 0 1 1.9-.3c1-.1 1.3-.1 4-.1z"/></svg>
+            <span class="contact-card__label">Instagram</span>
+            <span class="contact-card__value">Veja nossos trabalhos</span>
+          </a>
+        </div>
+
+        <div class="stores reveal">
+          <h3>Compre também nas nossas lojas</h3>
+          <p>Produtos prontos e modelos personalizáveis com envio para todo o Brasil.</p>
+          <div class="stores__buttons">
+            <a class="store store--shopee" id="link-shopee" href="#" target="_blank" rel="noopener">
+              <span class="store__logo" aria-hidden="true">S</span>
+              <span><small>Visite nossa loja na</small>Shopee</span>
+            </a>
+            <a class="store store--ml" id="link-ml" href="#" target="_blank" rel="noopener">
+              <span class="store__logo" aria-hidden="true">ML</span>
+              <span><small>Visite nossa loja no</small>Mercado Livre</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <img src="assets/img/logo.svg" alt="" width="24" height="24">
+        <span data-config="marca.nome">Fiber Arte</span>
+      </div>
+      <p class="footer__city" data-config="contato.cidade">Sua cidade - UF</p>
+      <p class="footer__copy">© <span id="ano">2026</span> <span data-config="marca.nome">Fiber Arte</span>. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante de WhatsApp -->
+  <a class="wa-float js-whatsapp" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+  </a>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
