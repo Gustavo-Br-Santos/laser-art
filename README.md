@@ -57,9 +57,9 @@ Os textos do HTML (`index.html`) servem como reserva caso o JavaScript não carr
 
 ### Trocando as imagens pelas suas fotos
 
-As imagens atuais são **ilustrações provisórias** em `assets/img/produtos/`.
+As fotos dos produtos ficam em `assets/img/produtos/` (formato `.webp`, 800 x 800 px).
 
-1. Fotografe a peça em fundo limpo, de preferência na horizontal (proporção **4:3**, ex.: 1600 x 1200 px).
+1. Fotografe a peça em fundo limpo, em formato **quadrado** (1:1, ex.: 1200 x 1200 px).
 2. Salve em `assets/img/produtos/` (`.jpg` ou `.webp` deixam o site mais leve).
 3. No `config.js`, altere o campo `imagem` do item. Ex.: `imagem: "assets/img/produtos/chaveiro-ana.jpg"`.
 

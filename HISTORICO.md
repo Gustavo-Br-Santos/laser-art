@@ -17,6 +17,11 @@ Arquivo para retomar o trabalho em outro dia. Atualize sempre que avançar.
 - Publicado na branch `main` deste repositório.
 - Ajustado o texto do cabeçote da máquina no hero: de "GALVO" para "FIBER LASER".
 
+### 02/12/2026 (noite)
+- Ilustrações provisórias substituídas por 28 fotos realistas enviadas pelo Gustavo (convertidas para `.webp` 800 x 800, ~800 KB no total).
+- Cards do carrossel passaram para formato quadrado para não cortar as fotos.
+- Novo item "Facas de cozinha" em Peças personalizadas; ajustados textos de "Copos com inicial", "Lembranças de casamento" e "Copos térmicos tipo Stanley" para combinar com as fotos.
+
 ## Pendências
 
 ### Dados reais (todos em `assets/js/config.js`)
@@ -29,7 +34,8 @@ Arquivo para retomar o trabalho em outro dia. Atualize sempre que avançar.
 - [ ] Link da loja no Mercado Livre (após criar a loja).
 
 ### Conteúdo visual
-- [ ] Trocar as ilustrações provisórias de `assets/img/produtos/` por fotos reais das peças (proporção 4:3, ex.: 1600 x 1200).
+- [x] Trocar as ilustrações provisórias por fotos realistas.
+- [ ] Quando houver, trocar por fotos de peças gravadas na sua própria máquina.
 - [ ] Logo e favicon definitivos (`assets/img/logo.svg` e `assets/img/favicon.svg`).
 - [ ] Revisar nichos e produtos do carrossel conforme o que for realmente oferecido.
 - [ ] Opcional: ajustar o desenho da máquina no hero para ficar mais parecido com a máquina real.

@@ -71,7 +71,7 @@
     var msg = "Olá! Tenho interesse em: " + item.titulo + ". Poderia me passar um orçamento?";
     return (
       '<article class="card">' +
-        '<div class="card__media"><img src="' + item.imagem + '" alt="' + item.titulo + '" loading="lazy" width="800" height="600"></div>' +
+        '<div class="card__media"><img src="' + item.imagem + '" alt="' + item.titulo + '" loading="lazy" width="800" height="800"></div>' +
         '<div class="card__body">' +
           '<span class="card__tag">' + tag + "</span>" +
           "<h3>" + item.titulo + "</h3>" +
