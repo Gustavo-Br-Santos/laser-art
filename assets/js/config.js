@@ -28,7 +28,7 @@ window.SITE_CONFIG = {
   },
 
   /*
-   * NICHOS DO CARROSSEL
+   * CATEGORIAS DA GALERIA DE PRODUTOS
    * Para trocar uma imagem: coloque sua foto em assets/img/produtos/
    * e altere o campo "imagem" (ou use o mesmo nome de arquivo).
    * Formatos aceitos: .jpg, .png, .webp, .svg  (ideal: quadrada, 1:1, ex.: 1200x1200)

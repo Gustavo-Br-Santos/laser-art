@@ -22,6 +22,12 @@ Arquivo para retomar o trabalho em outro dia. Atualize sempre que avançar.
 - Cards do carrossel passaram para formato quadrado para não cortar as fotos.
 - Novo item "Facas de cozinha" em Peças personalizadas; ajustados textos de "Copos com inicial", "Lembranças de casamento" e "Copos térmicos tipo Stanley" para combinar com as fotos.
 
+### 03/12/2026
+- Seção "Sobre nós" redesenhada: fundo grafite com brilho de laser, faixa de números (30W, 0,01 mm, 100%, 1 a 500+ peças), cards de diferenciais e grade de materiais com amostras de cor de cada metal.
+- Materiais revisados: Aço inox, Alumínio anodizado, Latão, Cobre, Titânio, Metais pintados, Prata e ouro, Plásticos técnicos.
+- Carrossel removido. Produtos e itens de luxo agora aparecem em galeria em mosaico (foto em destaque + cartão de chamada), com janela de detalhes ao clicar.
+- Botões de categoria maiores, com ícone e contagem, opção "Todos" e barra fixa no topo ao rolar (no computador).
+
 ## Pendências
 
 ### Dados reais (todos em `assets/js/config.js`)
@@ -37,7 +43,8 @@ Arquivo para retomar o trabalho em outro dia. Atualize sempre que avançar.
 - [x] Trocar as ilustrações provisórias por fotos realistas.
 - [ ] Quando houver, trocar por fotos de peças gravadas na sua própria máquina.
 - [ ] Logo e favicon definitivos (`assets/img/logo.svg` e `assets/img/favicon.svg`).
-- [ ] Revisar nichos e produtos do carrossel conforme o que for realmente oferecido.
+- [ ] Revisar categorias e produtos da galeria conforme o que for realmente oferecido.
+- [ ] Confirmar os números da faixa do "Sobre nós" (precisão e quantidade por pedido).
 - [ ] Opcional: ajustar o desenho da máquina no hero para ficar mais parecido com a máquina real.
 
 ### Publicação (etapa futura)

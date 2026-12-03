@@ -6,8 +6,8 @@ Feito só com **HTML, CSS e JavaScript puros**: não precisa instalar nada nem r
 ## O que tem no site
 
 - **Hero animado**: máquina de laser fiber com o feixe gravando o nome da marca, com marca d'água ao fundo.
-- **Sobre**: diferenciais da gravação a laser e materiais que podem ser gravados.
-- **Produtos por nicho**: abas (Peças personalizadas, Lembranças e presentes, Brindes para eventos, Corporativo, Pets, Ferramentas e equipamentos) com carrossel no estilo Apple (arrastar no celular, setas e pontinhos no computador, avanço automático suave).
+- **Sobre**: números de destaque, diferenciais da gravação a laser e materiais que podem ser gravados.
+- **Produtos por categoria**: botões de filtro em destaque (Todos, Peças personalizadas, Lembranças e presentes, Brindes para eventos, Corporativo, Pets, Ferramentas e equipamentos) e galeria em mosaico. Ao tocar numa foto, abre uma janela com detalhes e botão de orçamento.
 - **Itens de luxo**: seção exclusiva (canetas finas, garrafas tipo Stanley, isqueiros, relógios, facas, cantis, canivetes) com o aviso de que o serviço é **somente sob consulta, conforme prazos**.
 - **Como funciona**: três passos do pedido à entrega.
 - **Contato**: WhatsApp, e-mail, Instagram e botões para as lojas na **Shopee** e no **Mercado Livre**.
@@ -50,7 +50,7 @@ Quase tudo fica em **um único arquivo**: [`assets/js/config.js`](assets/js/conf
 | WhatsApp (só números, com 55 + DDD), e-mail, Instagram, cidade | `contato` |
 | Mensagem que já vem escrita no WhatsApp | `contato.whatsappTexto` |
 | Links da Shopee e do Mercado Livre | `lojas` |
-| Nichos, títulos, textos e imagens do carrossel | `nichos` |
+| Categorias, títulos, textos e imagens da galeria | `nichos` |
 | Itens de luxo e o texto do aviso "sob consulta" | `luxo` |
 
 Os textos do HTML (`index.html`) servem como reserva caso o JavaScript não carregue; os valores do `config.js` têm prioridade.
@@ -76,7 +76,7 @@ gravacao-laser-site/
 ├── assets/
 │   ├── css/style.css       # visual e responsividade
 │   ├── js/config.js        # SEUS DADOS: contatos, lojas, nichos, produtos
-│   ├── js/main.js          # carrossel, abas, animação do laser, links
+│   ├── js/main.js          # galeria, filtros, animação do laser, links
 │   └── img/                # logo, favicon e imagens dos produtos
 └── README.md
 ```

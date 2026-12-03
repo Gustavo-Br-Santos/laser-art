@@ -66,143 +66,187 @@
     });
   }
 
-  /* ---------- Carrossel ---------- */
-  function cardHTML(item, tag) {
-    var msg = "Olá! Tenho interesse em: " + item.titulo + ". Poderia me passar um orçamento?";
-    return (
-      '<article class="card">' +
-        '<div class="card__media"><img src="' + item.imagem + '" alt="' + item.titulo + '" loading="lazy" width="800" height="800"></div>' +
-        '<div class="card__body">' +
-          '<span class="card__tag">' + tag + "</span>" +
-          "<h3>" + item.titulo + "</h3>" +
-          "<p>" + item.texto + "</p>" +
-          '<a class="card__link" target="_blank" rel="noopener" href="' + whatsappUrl(msg) + '">Pedir orçamento ›</a>' +
-        "</div>" +
-      "</article>"
-    );
+  /* ---------- Galeria de produtos (sem carrossel) ---------- */
+  var ICONS = {
+    todos: '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+    personalizadas: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+    lembrancas: '<path d="M4 10h16v10H4zM2 7h20v3H2zM12 7v13M12 7c-2-4-6-4-6-1.5S10 7 12 7zm0 0c2-4 6-4 6-1.5S14 7 12 7z"/>',
+    eventos: '<path d="M8 3v3M16 3v3M4 7h16v13H4zM4 11h16M9 15l2 2 4-4"/>',
+    corporativo: '<path d="M3 8h18v12H3zM8 8V5h8v3M3 13h18"/>',
+    pets: '<circle cx="7" cy="9" r="2"/><circle cx="12" cy="6.5" r="2"/><circle cx="17" cy="9" r="2"/><path d="M12 12c-3 0-5.5 3.5-5.5 5.5S9 20 12 19.2c3 .8 5.5.3 5.5-1.7S15 12 12 12z"/>',
+    ferramentas: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.6-.6-2.5z"/>',
+  };
+  function icon(id) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[id] || ICONS.todos) + "</svg>";
   }
 
-  function Carousel(root) {
-    this.root = root;
-    this.track = root.querySelector(".carousel__track");
-    this.dots = root.querySelector(".carousel__dots");
-    this.prev = root.querySelector('[data-dir="-1"]');
-    this.next = root.querySelector('[data-dir="1"]');
-    this.paused = false;
+  // Quantas colunas o grid está usando agora (muda com o tamanho da tela).
+  function gridCols(el) {
+    var t = getComputedStyle(el).gridTemplateColumns;
+    return t && t !== "none" ? t.split(" ").length : 1;
+  }
+
+  /*
+   * Monta a galeria em mosaico: o primeiro item ganha destaque (2x2) e um
+   * cartão de chamada fecha a última linha, para o grid nunca ter buracos.
+   */
+  function Gallery(el, opts) {
+    this.el = el;
+    this.opts = opts;
+    this.items = [];
     var self = this;
+    var t;
+    window.addEventListener("resize", function () {
+      clearTimeout(t);
+      t = setTimeout(function () { if (self.cols !== gridCols(self.el)) self.render(self.items, true); }, 150);
+    });
+  }
+  Gallery.prototype.render = function (items, quiet) {
+    var self = this;
+    var o = this.opts;
+    this.items = items;
+    this.el.innerHTML = "";
+    this.cols = gridCols(this.el);
+    var cols = this.cols;
+    var n = items.length;
+    var feature = cols >= 3 && n - 1 >= 2 * (cols - 2);
+    var used = feature ? n + 3 : n;
+    var rest = used % cols;
+    var ctaSpan = rest ? cols - rest : cols;
 
-    [this.prev, this.next].forEach(function (b) {
-      b.addEventListener("click", function () { self.go(+b.getAttribute("data-dir")); self.pause(8000); });
+    var html = items.map(function (it, i) {
+      var big = feature && i === 0;
+      return (
+        '<button type="button" class="tile' + (big ? " tile--big" : "") + '" data-i="' + i + '" style="--d:' + (quiet ? 0 : i * 45) + 'ms">' +
+          '<span class="tile__media"><img src="' + it.imagem + '" alt="' + it.titulo + '" loading="lazy" width="800" height="800"></span>' +
+          '<span class="tile__info">' +
+            '<span class="tile__tag">' + (it._tag || o.tag) + "</span>" +
+            '<span class="tile__title">' + it.titulo + "</span>" +
+            (big ? '<span class="tile__text">' + it.texto + "</span>" : "") +
+          "</span>" +
+          '<span class="tile__plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>' +
+        "</button>"
+      );
+    }).join("");
+    html +=
+      '<a class="tile tile--cta" target="_blank" rel="noopener" href="' + whatsappUrl(o.ctaMsg) + '" style="grid-column: span ' + ctaSpan + ";--d:" + (quiet ? 0 : n * 45) + 'ms">' +
+        '<span class="tile__cta-title">' + o.ctaTitle + "</span>" +
+        '<span class="tile__cta-text">' + o.ctaText + "</span>" +
+        '<span class="tile__cta-btn">' + o.ctaBtn + " ›</span>" +
+      "</a>";
+    this.el.innerHTML = html;
+    this.el.querySelectorAll(".tile[data-i]").forEach(function (b) {
+      b.addEventListener("click", function () { viewer.open(self, +b.getAttribute("data-i")); });
     });
-    this.track.addEventListener("scroll", function () {
-      window.cancelAnimationFrame(self._raf);
-      self._raf = window.requestAnimationFrame(function () { self.update(); });
-    }, { passive: true });
-    this.track.addEventListener("keydown", function (e) {
-      if (e.key === "ArrowRight") { e.preventDefault(); self.go(1); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); self.go(-1); }
-    });
-    ["pointerdown", "touchstart", "mouseenter", "focusin"].forEach(function (ev) {
-      root.addEventListener(ev, function () { self.pause(8000); }, { passive: true });
-    });
+  };
 
-    // Avança sozinho, com calma, enquanto estiver visível na tela.
-    if (!reduceMotion && "IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        self.visible = entries[0].isIntersecting;
-      }, { threshold: 0.4 }).observe(root);
-      setInterval(function () {
-        if (!self.visible || self.paused || document.hidden) return;
-        if (self.atEnd()) self.track.scrollTo({ left: 0 });
-        else self.go(1);
-      }, 4500);
+  /* Janela de detalhes (abre ao clicar numa foto) */
+  var viewer = (function () {
+    var dlg = document.getElementById("viewer");
+    if (!dlg || typeof dlg.showModal !== "function") return { open: function () {} };
+    var img = document.getElementById("viewer-img");
+    var tag = document.getElementById("viewer-tag");
+    var title = document.getElementById("viewer-title");
+    var text = document.getElementById("viewer-text");
+    var cta = document.getElementById("viewer-cta");
+    var count = document.getElementById("viewer-count");
+    var gal = null;
+    var idx = 0;
+    function show() {
+      var it = gal.items[idx];
+      img.src = it.imagem; img.alt = it.titulo;
+      tag.textContent = it._tag || gal.opts.tag;
+      title.textContent = it.titulo;
+      text.textContent = it.texto;
+      cta.textContent = gal.opts.itemBtn;
+      cta.href = whatsappUrl(gal.opts.itemMsg(it));
+      count.textContent = (idx + 1) + " / " + gal.items.length;
+      dlg.classList.toggle("viewer--lux", !!gal.opts.lux);
     }
-  }
-  Carousel.prototype.pause = function (ms) {
-    var self = this;
-    this.paused = true;
-    clearTimeout(this._pt);
-    this._pt = setTimeout(function () { self.paused = false; }, ms);
-  };
-  Carousel.prototype.cards = function () { return this.track.querySelectorAll(".card"); };
-  Carousel.prototype.step = function () {
-    var c = this.cards();
-    if (c.length < 2) return c[0] ? c[0].offsetWidth : 0;
-    return c[1].offsetLeft - c[0].offsetLeft;
-  };
-  Carousel.prototype.index = function () {
-    var s = this.step();
-    return s ? Math.round(this.track.scrollLeft / s) : 0;
-  };
-  Carousel.prototype.atEnd = function () {
-    return this.track.scrollLeft + this.track.clientWidth >= this.track.scrollWidth - 4;
-  };
-  Carousel.prototype.go = function (dir) {
-    this.track.scrollBy({ left: dir * this.step() });
-  };
-  Carousel.prototype.goTo = function (i) {
-    this.track.scrollTo({ left: i * this.step() });
-  };
-  Carousel.prototype.render = function (items, tag) {
-    var self = this;
-    this.track.innerHTML = items.map(function (it) { return cardHTML(it, tag); }).join("");
-    this.track.scrollLeft = 0;
-    this.dots.innerHTML = items.map(function (_, i) {
-      return '<button type="button" tabindex="-1" aria-label="Item ' + (i + 1) + '"></button>';
-    }).join("");
-    this.dots.querySelectorAll("button").forEach(function (b, i) {
-      b.addEventListener("click", function () { self.goTo(i); self.pause(8000); });
-    });
-    this.update();
-  };
-  Carousel.prototype.update = function () {
-    var i = this.atEnd() ? this.cards().length - 1 : this.index();
-    this.dots.querySelectorAll("button").forEach(function (b, n) { b.classList.toggle("is-active", n === i); });
-    this.prev.disabled = this.track.scrollLeft <= 4;
-    this.next.disabled = this.atEnd();
-  };
-
-  /* Nichos com abas */
-  var nichos = cfg.nichos || [];
-  var tabsEl = document.getElementById("nichos-tabs");
-  var descEl = document.getElementById("nichos-desc");
-  var nichosRoot = document.getElementById("carousel-nichos");
-  if (nichosRoot && tabsEl && nichos.length) {
-    var carNichos = new Carousel(nichosRoot);
-    tabsEl.innerHTML = nichos.map(function (n, i) {
-      return '<button class="tab" role="tab" type="button" id="tab-' + n.id + '" aria-controls="carousel-nichos" aria-selected="' + (i === 0) + '">' + n.nome + "</button>";
-    }).join("");
-    var tabs = tabsEl.querySelectorAll(".tab");
-    var select = function (i) {
-      tabs.forEach(function (t, n) { t.setAttribute("aria-selected", String(n === i)); t.tabIndex = n === i ? 0 : -1; });
-      descEl.textContent = nichos[i].descricao || "";
-      carNichos.render(nichos[i].itens, nichos[i].nome);
-    };
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { select(i); });
-      t.addEventListener("keydown", function (e) {
-        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-        if (!d) return;
-        var n = (i + d + tabs.length) % tabs.length;
-        tabs[n].focus(); select(n);
+    dlg.querySelector("[data-close]").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.querySelectorAll("[data-step]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        idx = (idx + +b.getAttribute("data-step") + gal.items.length) % gal.items.length;
+        show();
       });
     });
-    select(0);
+    dlg.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") dlg.querySelector('[data-step="1"]').click();
+      if (e.key === "ArrowLeft") dlg.querySelector('[data-step="-1"]').click();
+    });
+    return {
+      open: function (g, i) { gal = g; idx = i; show(); dlg.showModal(); },
+    };
+  })();
+
+  /* Produtos com filtros por categoria */
+  var nichos = cfg.nichos || [];
+  var chipsEl = document.getElementById("nichos-tabs");
+  var descEl = document.getElementById("nichos-desc");
+  var galEl = document.getElementById("galeria");
+  if (galEl && chipsEl && nichos.length) {
+    var todos = [];
+    nichos.forEach(function (n) {
+      n.itens.forEach(function (it) { todos.push(Object.assign({ _tag: n.nome }, it)); });
+    });
+    var filtros = [{ id: "todos", nome: "Todos", descricao: "Uma amostra de tudo o que gravamos. Toque em uma foto para ver os detalhes.", itens: todos }]
+      .concat(nichos);
+
+    var gallery = new Gallery(galEl, {
+      tag: "",
+      ctaTitle: "Tem outra ideia?",
+      ctaText: "Gravamos sob medida em praticamente qualquer peça de metal.",
+      ctaBtn: "Fale com a gente",
+      ctaMsg: "Olá! Tenho uma ideia de gravação personalizada e gostaria de um orçamento.",
+      itemBtn: "Pedir orçamento",
+      itemMsg: function (it) { return "Olá! Tenho interesse em: " + it.titulo + ". Poderia me passar um orçamento?"; },
+    });
+
+    chipsEl.innerHTML = filtros.map(function (f, i) {
+      return (
+        '<button class="chip" role="tab" type="button" id="chip-' + f.id + '" aria-controls="galeria" aria-selected="' + (i === 0) + '">' +
+          icon(f.id) + "<span>" + f.nome + "</span>" +
+          '<span class="chip__count">' + f.itens.length + "</span>" +
+        "</button>"
+      );
+    }).join("");
+    var chips = chipsEl.querySelectorAll(".chip");
+    var select = function (i, scroll) {
+      chips.forEach(function (c, n) { c.setAttribute("aria-selected", String(n === i)); c.tabIndex = n === i ? 0 : -1; });
+      descEl.textContent = filtros[i].descricao || "";
+      gallery.opts.tag = filtros[i].nome;
+      gallery.render(filtros[i].itens);
+      if (scroll) {
+        var top = document.getElementById("filtros").getBoundingClientRect().top;
+        if (top < 0) document.getElementById("filtros").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      }
+    };
+    chips.forEach(function (c, i) {
+      c.addEventListener("click", function () { select(i, true); });
+      c.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        var n = (i + d + chips.length) % chips.length;
+        chips[n].focus(); select(n, false);
+      });
+    });
+    select(0, false);
   }
 
   /* Luxo */
-  var luxoRoot = document.getElementById("carousel-luxo");
-  if (luxoRoot && cfg.luxo && cfg.luxo.itens) {
-    var carLuxo = new Carousel(luxoRoot);
-    carLuxo.render(cfg.luxo.itens.map(function (it) {
-      return { titulo: it.titulo, texto: it.texto, imagem: it.imagem };
-    }), "Sob consulta");
-    // No luxo, o link do card pede consulta de prazo em vez de orçamento simples.
-    luxoRoot.querySelectorAll(".card").forEach(function (card, i) {
-      var link = card.querySelector(".card__link");
-      link.textContent = "Consultar prazo ›";
-      link.href = whatsappUrl("Olá! Gostaria de consultar disponibilidade e prazo para gravação em: " + cfg.luxo.itens[i].titulo + ".");
-    });
+  var luxEl = document.getElementById("galeria-luxo");
+  if (luxEl && cfg.luxo && cfg.luxo.itens) {
+    new Gallery(luxEl, {
+      lux: true,
+      tag: "Sob consulta",
+      ctaTitle: "Agenda exclusiva",
+      ctaText: "Consulte disponibilidade e prazos para a sua peça de luxo.",
+      ctaBtn: "Consultar disponibilidade",
+      ctaMsg: "Olá! Gostaria de consultar disponibilidade e prazos para gravação em um item de luxo.",
+      itemBtn: "Consultar prazo",
+      itemMsg: function (it) { return "Olá! Gostaria de consultar disponibilidade e prazo para gravação em: " + it.titulo + "."; },
+    }).render(cfg.luxo.itens);
   }
 
   /* ---------- Animações de entrada ---------- */

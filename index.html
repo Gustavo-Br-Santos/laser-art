@@ -130,11 +130,23 @@
     </section>
 
     <!-- ===== SOBRE / MATERIAIS ===== -->
-    <section class="section section--light" id="sobre" aria-labelledby="sobre-titulo">
+    <section class="section section--about" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="about__glow" aria-hidden="true"></div>
       <div class="container">
-        <p class="eyebrow eyebrow--dark reveal">Sobre nós</p>
-        <h2 id="sobre-titulo" class="section__title reveal">Tecnologia fiber.<br>Acabamento de joalheria.</h2>
-        <p class="section__lead reveal">Trabalhamos com uma máquina de gravação a laser fiber de 30W, a mesma tecnologia usada pela indústria para marcar metais. O resultado é uma gravação nítida, resistente a lavagens e ao tempo, sem tinta e sem adesivo.</p>
+        <div class="about__head">
+          <div>
+            <p class="eyebrow reveal">Sobre nós</p>
+            <h2 id="sobre-titulo" class="section__title reveal">Tecnologia fiber.<br><span class="glow-text">Acabamento de joalheria.</span></h2>
+          </div>
+          <p class="section__lead reveal">Trabalhamos com uma máquina de gravação a laser fiber de 30W, a mesma tecnologia usada pela indústria para marcar metais. O resultado é uma gravação nítida, resistente a lavagens e ao tempo, sem tinta e sem adesivo.</p>
+        </div>
+
+        <div class="about__stats reveal" aria-label="Destaques">
+          <div class="stat"><strong>30W</strong><span>Laser fiber industrial</span></div>
+          <div class="stat"><strong>0,01 mm</strong><span>Precisão de detalhe</span></div>
+          <div class="stat"><strong>100%</strong><span>Gravação permanente</span></div>
+          <div class="stat"><strong>1 a 500+</strong><span>Peças por pedido</span></div>
+        </div>
 
         <div class="features">
           <article class="feature reveal">
@@ -149,7 +161,7 @@
               <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="24" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 2v8M24 38v8M2 24h8M38 24h8" stroke="currentColor" stroke-width="2.5"/></svg>
             </div>
             <h3>Precisão milimétrica</h3>
-            <p>Textos pequenos, logos detalhados, QR codes e fotos em alta definição.</p>
+            <p>Textos pequenos, logos detalhados, QR codes e números de série com nitidez total.</p>
           </article>
           <article class="feature reveal">
             <div class="feature__icon" aria-hidden="true">
@@ -160,32 +172,42 @@
           </article>
         </div>
 
-        <div class="materials reveal" aria-label="Materiais que gravamos">
-          <span>Aço inox</span><span>Alumínio anodizado</span><span>Latão</span><span>Cobre</span>
-          <span>Titânio</span><span>Metais pintados</span><span>Garrafas térmicas</span><span>Alguns plásticos</span>
+        <div class="materials">
+          <div class="materials__head reveal">
+            <h3>Materiais que gravamos</h3>
+            <p>Cada material reage de um jeito ao laser. Escolhemos o ajuste certo para cada peça.</p>
+          </div>
+          <ul class="materials__grid">
+            <li class="material reveal"><span class="material__swatch sw-inox" aria-hidden="true"></span><div><strong>Aço inox</strong><span>Chaveiros, placas, copos e facas</span></div></li>
+            <li class="material reveal"><span class="material__swatch sw-anod" aria-hidden="true"></span><div><strong>Alumínio anodizado</strong><span>Tags coloridas e gravação branca</span></div></li>
+            <li class="material reveal"><span class="material__swatch sw-latao" aria-hidden="true"></span><div><strong>Latão</strong><span>Medalhas, placas e brindes clássicos</span></div></li>
+            <li class="material reveal"><span class="material__swatch sw-cobre" aria-hidden="true"></span><div><strong>Cobre</strong><span>Peças decorativas e lembranças</span></div></li>
+            <li class="material reveal"><span class="material__swatch sw-titanio" aria-hidden="true"></span><div><strong>Titânio</strong><span>Canivetes, relógios e itens premium</span></div></li>
+            <li class="material reveal"><span class="material__swatch sw-pintado" aria-hidden="true"></span><div><strong>Metais pintados</strong><span>Garrafas e copos térmicos com pintura</span></div></li>
+            <li class="material reveal"><span class="material__swatch sw-prata" aria-hidden="true"></span><div><strong>Prata e ouro</strong><span>Joias, pingentes e alianças</span></div></li>
+            <li class="material reveal"><span class="material__swatch sw-plastico" aria-hidden="true"></span><div><strong>Plásticos técnicos</strong><span>ABS e policarbonato, sob teste</span></div></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- ===== NICHOS: carrossel estilo Apple ===== -->
+    <!-- ===== PRODUTOS: galeria com filtros ===== -->
     <section class="section section--white" id="nichos" aria-labelledby="nichos-titulo">
       <div class="container">
         <p class="eyebrow eyebrow--dark reveal">Produtos</p>
         <h2 id="nichos-titulo" class="section__title reveal">Encontre a gravação ideal<br>para cada ocasião.</h2>
-
-        <div class="tabs reveal" role="tablist" aria-label="Nichos de produtos" id="nichos-tabs"></div>
-        <p class="tabs__desc" id="nichos-desc" aria-live="polite"></p>
       </div>
 
-      <div class="carousel" id="carousel-nichos" data-carousel>
-        <div class="carousel__track" tabindex="0" aria-label="Produtos do nicho selecionado"></div>
-        <div class="container carousel__controls">
-          <div class="carousel__dots" aria-hidden="true"></div>
-          <div class="carousel__arrows">
-            <button class="carousel__btn" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button class="carousel__btn" data-dir="1" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-          </div>
+      <div class="filters" id="filtros">
+        <div class="container">
+          <p class="filters__label">Escolha uma categoria</p>
+          <div class="chips" role="tablist" aria-label="Categorias de produtos" id="nichos-tabs"></div>
         </div>
+      </div>
+
+      <div class="container">
+        <p class="filters__desc" id="nichos-desc" aria-live="polite"></p>
+        <div class="gallery" id="galeria" role="tabpanel"></div>
       </div>
     </section>
 
@@ -200,26 +222,29 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg>
           <p><strong>Somente sob consulta.</strong> <span data-config="luxo.aviso">Serviços de luxo realizados somente mediante consulta prévia, de acordo com a disponibilidade de agenda e os prazos combinados.</span></p>
         </div>
-      </div>
 
-      <div class="carousel carousel--lux" id="carousel-luxo" data-carousel>
-        <div class="carousel__track" tabindex="0" aria-label="Itens de luxo"></div>
-        <div class="container carousel__controls">
-          <div class="carousel__dots" aria-hidden="true"></div>
-          <div class="carousel__arrows">
-            <button class="carousel__btn" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button class="carousel__btn" data-dir="1" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-          </div>
-        </div>
-      </div>
-
-      <div class="container">
-        <div class="lux__cta reveal">
-          <a href="#contato" class="btn btn--gold js-whatsapp" data-msg="Olá! Gostaria de consultar disponibilidade e prazos para gravação em um item de luxo.">Consultar disponibilidade</a>
-        </div>
+        <div class="gallery gallery--lux" id="galeria-luxo"></div>
       </div>
     </section>
 
+    <!-- Janela de detalhes do produto -->
+    <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+      <button class="viewer__close" type="button" aria-label="Fechar" data-close>
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="viewer__media"><img id="viewer-img" src="" alt=""></div>
+      <div class="viewer__body">
+        <span class="viewer__tag" id="viewer-tag"></span>
+        <h3 id="viewer-title"></h3>
+        <p id="viewer-text"></p>
+        <a class="btn btn--laser" id="viewer-cta" href="#" target="_blank" rel="noopener">Pedir orçamento</a>
+        <div class="viewer__nav">
+          <button type="button" data-step="-1" aria-label="Produto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span id="viewer-count"></span>
+          <button type="button" data-step="1" aria-label="Próximo produto"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </dialog>
     <!-- ===== COMO FUNCIONA ===== -->
     <section class="section section--light" id="como-funciona" aria-labelledby="como-titulo">
       <div class="container">
